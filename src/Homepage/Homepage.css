@@ -1,3 +1,153 @@
-#{
-color: blue;
+.text{
+font-family: arial;
 }
+.tabelvak{
+padding: 40px;
+}
+button{
+border:none;
+background-color: transparent;
+}
+.tabelrij{
+padding: 40px;
+}
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+  }
+
+  /* Top Bar & Menu Button */
+  .navbar {
+    background-color: #222;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  .open-btn {
+    font-size: 20px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+    margin-right: 15px;
+  }
+
+  /* Side Menu Container */
+  .side-menu {
+    height: 100%;
+    width: 280px;
+    position: fixed;
+    top: 0;
+    left: -280px; /* Hidden off-screen to the left */
+    background-color: #1e1e2f;
+    color: white;
+    transition: left 0.3s ease; /* Smooth slide effect */
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  /* Class added by JS to slide the menu in */
+  .side-menu.open {
+    left: 0;
+  }
+
+  /* Close Button */
+  .close-btn {
+    align-self: flex-end;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    padding: 10px 20px;
+  }
+
+  .close-btn:hover {
+    color: white;
+  }
+
+  /* Account Profile Section */
+  .account-section {
+    padding: 10px 20px 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .account-info h4 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .account-info p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  /* Navigation Links */
+  .menu-links {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    flex-grow: 1;
+  }
+
+  .menu-links li a {
+    display: block;
+    padding: 12px 20px;
+    color: #ddd;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .menu-links li a:hover {
+    background-color: #2e2e46;
+    color: white;
+  }
+
+  /* Logout Link at the Bottom */
+  .logout-btn {
+    padding: 15px 20px;
+    border-top: 1px solid #333;
+    color: #ff6b6b;
+    text-decoration: none;
+    display: block;
+  }
+
+  .logout-btn:hover {
+    background-color: #2e2e46;
+  }
+
+  /* Dark Overlay Behind Menu */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+
+  .overlay.active {
+    display: block;
+  }

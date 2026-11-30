@@ -7,20 +7,67 @@
 	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
 	<meta name="generator" content="Geany 2.1" />
 	<link rel="stylesheet" href="Homepage.css">
+	<script>
+		function openroulette(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/roulette/index.html");
+		}
+		function openblackjack(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/black_jack/index.html");
+		}
+		function openslotmachine(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/slot_machine/index.html");
+		}
+		function opendice(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/dise/index.html");
+		}
+		function opencoincrash(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/coin_crash/index.html");
+		}
+		function openmine(){
+		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/mine/index.html");
+		}
+		function toggleMenu() {
+		document.getElementById("sideMenu").classList.toggle("open");
+		document.getElementById("overlay").classList.toggle("active");
+		}
+	</script>
 </head>
 
 <body>
-	<p>Welkom bij de beste gokwebsite</p>
-	<table>
-		<tr>
-			<td>roulette</td>
-			<td>Blackjack</td>
-			<td>Slotmachine</td>
+	  
+  <div class="navbar">
+    <button class="open-btn" onclick="toggleMenu()">&#9776; Menu</button>
+    <span>My Website</span>
+  </div>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+  <nav class="side-menu" id="sideMenu">
+    <button class="close-btn" onclick="toggleMenu()">&times;</button>
+    <div class="account-section">
+      <div class="avatar"><img src="ppbasic.jpg"></div>
+      <div class="account-info">
+        <h4>Jane Doe</h4>
+        <p>jane@example.com</p>
+      </div>
+    </div>
+    <ul class="menu-links">
+		
+    </ul>
+    <a href="#logout" class="logout-btn">Log Out</a>
+  </nav>
+  	<script>
+	
+	</script>
+	<p class="text">Welkom bij de beste gokwebsite</p>
+	<table class="text">
+		<tr class="tabelrij">
+			<td class="tabelvak"><button onclick="openroulette()">Roulette</button></td>
+			<td class="tabelvak"><button onclick="openblackjack()">Blackjack</button></td>
+			<td class="tabelvak"><button onclick="openslotmachine()">Slotmachine</button></td>
 		</tr>
-		<tr>
-			<td>Dice</td>
-			<td>Crash</td>
-			<td>Mine</td>
+		<tr class="tabelrij">
+			<td class="tabelvak"><button onclick="opendice()">Dice</button></td>
+			<td class="tabelvak"><button onclick="opencoincrash()">CoinCrash</button></td>
+			<td class="tabelvak"><button onclick="openmine()">Mine</button></td>
 		</tr>
 	</table>
 </body>

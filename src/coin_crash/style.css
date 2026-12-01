@@ -1,0 +1,262 @@
+:root {
+	color-scheme: dark;
+	font-family: Arial, Helvetica, sans-serif;
+	background: #10151c;
+	color: #eef2f6;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 32px 16px;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+.game {
+	width: min(760px, 100%);
+	margin: 0 auto;
+}
+
+.game-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+
+h1,
+h2,
+p {
+	margin-top: 0;
+}
+
+h1 {
+	margin-bottom: 8px;
+}
+
+.notice,
+.balance,
+.round-result {
+	color: #b6c0cc;
+}
+
+.notice,
+.balance {
+	margin-bottom: 0;
+}
+
+.balance {
+	white-space: nowrap;
+}
+
+.balance strong {
+	color: #fff;
+}
+
+.play-area,
+.controls,
+.history-section,
+.proof-section {
+	padding: 20px;
+	margin-bottom: 16px;
+	border: 1px solid #303b48;
+	border-radius: 10px;
+	background: #19212b;
+}
+
+.round-info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 48px;
+}
+
+#round-status {
+	color: #b6c0cc;
+}
+
+#multiplier {
+	font-size: clamp(2rem, 8vw, 3.5rem);
+	font-variant-numeric: tabular-nums;
+	color: #5de0a0;
+}
+
+.chart {
+	height: 220px;
+	margin-top: 12px;
+	overflow: hidden;
+	background-image: linear-gradient(#293440 1px, transparent 1px), linear-gradient(90deg, #293440 1px, transparent 1px);
+	background-size: 50px 44px;
+}
+
+.chart svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.chart-axis {
+	stroke: #657384;
+	stroke-width: 1;
+}
+
+#chart-line {
+	fill: none;
+	stroke: #5de0a0;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.controls label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 700;
+}
+
+.bet-row {
+	display: flex;
+	gap: 10px;
+}
+
+.bet-row input {
+	width: 150px;
+	min-width: 0;
+	padding: 10px;
+	border: 1px solid #455363;
+	border-radius: 6px;
+	background: #10151c;
+	color: #fff;
+}
+
+button {
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 6px;
+	background: #526173;
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#play-button {
+	background: #278a5b;
+}
+
+#cashout-button {
+	background: #bb7921;
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.round-result {
+	margin: 12px 0 0;
+	min-height: 1.2em;
+}
+
+h2 {
+	margin-bottom: 12px;
+	font-size: 1.1rem;
+}
+
+h3 {
+	margin: 20px 0 10px;
+	font-size: 1rem;
+}
+
+.proof-explanation {
+	color: #b6c0cc;
+	line-height: 1.5;
+}
+
+.proof-list {
+	display: grid;
+	grid-template-columns: minmax(140px, 0.4fr) minmax(0, 1fr);
+	gap: 8px 12px;
+	margin: 12px 0;
+}
+
+.proof-list dt {
+	color: #b6c0cc;
+}
+
+.proof-list dd {
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+	font-family: Consolas, monospace;
+	font-size: 0.85rem;
+}
+
+.history {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.history li {
+	padding: 6px 10px;
+	border-radius: 5px;
+	background: #303b48;
+	font-variant-numeric: tabular-nums;
+}
+
+.history .empty-history {
+	padding: 0;
+	background: none;
+	color: #b6c0cc;
+}
+
+@media (max-width: 560px) {
+	body {
+		padding: 20px 12px;
+	}
+
+	.game-header {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.play-area,
+	.controls,
+	.history-section {
+		padding: 16px;
+	}
+
+	.proof-section {
+		padding: 16px;
+	}
+
+	.proof-list {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.proof-list dd {
+		margin-bottom: 8px;
+	}
+
+	.bet-row {
+		flex-wrap: wrap;
+	}
+
+	.bet-row input {
+		width: 100%;
+	}
+}

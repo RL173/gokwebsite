@@ -9,55 +9,61 @@
 	<link rel="stylesheet" href="Homepage.css">
 	<script>
 		function openroulette(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/roulette/index.html");
+		window.open("../roulette/index.html");
 		}
 		function openblackjack(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/black_jack/index.html");
+		window.open("../black_jack/index.html");
 		}
 		function openslotmachine(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/slot_machine/index.html");
+		window.open("../slot_machine/index.html");
 		}
 		function opendice(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/dise/index.html");
+		window.open("../dise/index.html");
 		}
 		function opencoincrash(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/coin_crash/index.html");
+		window.open("../coin_crash/index.html");
 		}
 		function openmine(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/mine/index.html");
+		window.open("../mine/index.html");
 		}
-		function toggleMenu() {
-		document.getElementById("sideMenu").classList.toggle("open");
-		document.getElementById("overlay").classList.toggle("active");
-		}
+    function wisselMenu() {
+      document.getElementById("zijmenu").classList.toggle("geopend");
+      document.getElementById("achtergrond-overlay").classList.toggle("actief");
+    }
 	</script>
 </head>
 
 <body>
-	  
-  <div class="navbar">
-    <button class="open-btn" onclick="toggleMenu()">&#9776; Menu</button>
-    <span>My Website</span>
-  </div>
-  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-  <nav class="side-menu" id="sideMenu">
-    <button class="close-btn" onclick="toggleMenu()">&times;</button>
-    <div class="account-section">
-      <div class="avatar"><img src="ppbasic.jpg"></div>
-      <div class="account-info">
+
+  <header id="bovenbalk">
+    <button id="menu-open-knop" onclick="wisselMenu()">&#9776; Menu</button>
+    <span>De BESTE Gokwebsite</span>
+    <span id="budget">Je hebt nu 100€ budget</span>
+  </header>
+
+  <div id="achtergrond-overlay" onclick="wisselMenu()"></div>
+
+  <nav id="zijmenu">
+    <button id="menu-sluit-knop" onclick="wisselMenu()">&times;</button>
+
+    <div id="account-sectie">
+      <div id="account-profielfoto">JD</div>
+      <div id="account-gegevens">
         <h4>Jane Doe</h4>
-        <p>jane@example.com</p>
+        <p>jane@voorbeeld.nl</p>
       </div>
     </div>
-    <ul class="menu-links">
-		
+
+    <ul id="menu-navigatie">
+      <li><a href="#profiel" class="menu-link">Mijn Profiel</a></li>
+      <li><a href="#bestellingen" class="menu-link">Bestellingen &amp; Facturen</a></li>
+      <li><a href="#instellingen" class="menu-link">Accountinstellingen</a></li>
+      <li><a href="#hulp" class="menu-link">Klantenservice</a></li>
     </ul>
-    <a href="#logout" class="logout-btn">Log Out</a>
+
+    <a href="#uitloggen" id="uitlog-knop">Uitloggen</a>
   </nav>
-  	<script>
-	
-	</script>
-	<p class="text">Welkom bij de beste gokwebsite</p>
+
 	<table class="text">
 		<tr class="tabelrij">
 			<td class="tabelvak"><button onclick="openroulette()">Roulette</button></td>

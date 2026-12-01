@@ -17,8 +17,7 @@ padding: 40px;
     background-color: #f4f4f9;
   }
 
-  /* Top Bar & Menu Button */
-  .navbar {
+  #bovenbalk {
     background-color: #222;
     color: white;
     padding: 15px 20px;
@@ -26,7 +25,7 @@ padding: 40px;
     align-items: center;
   }
 
-  .open-btn {
+  #menu-open-knop {
     font-size: 20px;
     cursor: pointer;
     background: none;
@@ -35,28 +34,40 @@ padding: 40px;
     margin-right: 15px;
   }
 
-  /* Side Menu Container */
-  .side-menu {
+  #achtergrond-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+
+  #achtergrond-overlay.actief {
+    display: block;
+  }
+
+  #zijmenu {
     height: 100%;
     width: 280px;
     position: fixed;
     top: 0;
-    left: -280px; /* Hidden off-screen to the left */
+    left: -280px;
     background-color: #1e1e2f;
     color: white;
-    transition: left 0.3s ease; /* Smooth slide effect */
+    transition: left 0.3s ease;
     display: flex;
     flex-direction: column;
     z-index: 1000;
   }
 
-  /* Class added by JS to slide the menu in */
-  .side-menu.open {
+  #zijmenu.geopend {
     left: 0;
   }
 
-  /* Close Button */
-  .close-btn {
+  #menu-sluit-knop {
     align-self: flex-end;
     font-size: 28px;
     background: none;
@@ -66,12 +77,11 @@ padding: 40px;
     padding: 10px 20px;
   }
 
-  .close-btn:hover {
+  #menu-sluit-knop:hover {
     color: white;
   }
 
-  /* Account Profile Section */
-  .account-section {
+  #account-sectie {
     padding: 10px 20px 20px;
     border-bottom: 1px solid #333;
     display: flex;
@@ -79,7 +89,7 @@ padding: 40px;
     gap: 12px;
   }
 
-  .avatar {
+  #account-profielfoto {
     width: 45px;
     height: 45px;
     border-radius: 50%;
@@ -91,26 +101,25 @@ padding: 40px;
     font-size: 18px;
   }
 
-  .account-info h4 {
+  #account-gegevens h4 {
     margin: 0;
     font-size: 16px;
   }
 
-  .account-info p {
+  #account-gegevens p {
     margin: 3px 0 0;
     font-size: 12px;
     color: #aaa;
   }
 
-  /* Navigation Links */
-  .menu-links {
+  #menu-navigatie {
     list-style: none;
     padding: 0;
     margin: 15px 0;
     flex-grow: 1;
   }
 
-  .menu-links li a {
+  .menu-link {
     display: block;
     padding: 12px 20px;
     color: #ddd;
@@ -118,13 +127,12 @@ padding: 40px;
     transition: background 0.2s;
   }
 
-  .menu-links li a:hover {
+  .menu-link:hover {
     background-color: #2e2e46;
     color: white;
   }
 
-  /* Logout Link at the Bottom */
-  .logout-btn {
+  #uitlog-knop {
     padding: 15px 20px;
     border-top: 1px solid #333;
     color: #ff6b6b;
@@ -132,22 +140,14 @@ padding: 40px;
     display: block;
   }
 
-  .logout-btn:hover {
+  #uitlog-knop:hover {
     background-color: #2e2e46;
   }
 
-  /* Dark Overlay Behind Menu */
-  .overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
+  #hoofd-inhoud {
+    padding: 20px;
   }
 
-  .overlay.active {
-    display: block;
+  #budget {
+    text-align: right;
   }

@@ -9,22 +9,22 @@
 	<link rel="stylesheet" href="Homepage.css">
 	<script>
 		function openroulette(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/roulette/index.html");
+		window.open("./roulette/index.html");
 		}
 		function openblackjack(){
-		window.open("file:///C:/Users/s182011073001/Documents/GitHub/gokwebsite/src/black_jack/index.html");
+		window.open("./black_jack/index.html");
 		}
 		function openslotmachine(){
-		window.open("./Documents/GitHub/gokwebsite/src/slot_machine/index.html");
+		window.open("./slot_machine/index.html");
 		}
 		function opendice(){
-		window.open("./Documents/GitHub/gokwebsite/src/dise/index.html");
+		window.open("./dise/index.html");
 		}
 		function opencoincrash(){
-		window.open("./Documents/GitHub/gokwebsite/src/coin_crash/index.html");
+		window.open("./coin_crash/index.html");
 		}
 		function openmine(){
-		window.open("./Documents/GitHub/gokwebsite/src/mine/index.html");
+		window.open("./mine/index.html");
 		}
     function wisselMenu() {
       document.getElementById("zijmenu").classList.toggle("geopend");

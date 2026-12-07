@@ -1,3 +1,10 @@
+<?php
+
+require dirname(__DIR__, 2) . '\php\database.php';
+
+
+?> 
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>

@@ -34,7 +34,7 @@ try {
 		window.open("../dice/");
 		}
 		function opencoincrash(){
-		window.open("../coin_crash/");
+		window.open("../coin_crash/index.html");
 		}
 		function openmine(){
 		window.open("../mine/");

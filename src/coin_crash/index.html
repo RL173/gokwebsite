@@ -37,6 +37,14 @@
 				<button id="play-button" type="submit">Place bet</button>
 				<button id="cashout-button" type="button" disabled>Cash out</button>
 			</div>
+			<div class="auto-cashout">
+				<label class="auto-cashout-toggle" for="auto-cashout">
+					<input id="auto-cashout" name="autoCashout" type="checkbox">
+					Auto cash out at
+				</label>
+				<input id="auto-cashout-target" name="autoCashoutTarget" type="number" min="1.01" max="100" step="0.01" value="2" aria-label="Automatic cash-out multiplier" disabled>
+				<span>×</span>
+			</div>
 			<p id="round-result" class="round-result" aria-live="polite">Your starting balance is 1,000 credits.</p>
 		</form>
 

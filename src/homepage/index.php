@@ -1,6 +1,13 @@
 <?php
-
+session_start();
 require dirname(__DIR__, 2) . '\php\database.php';
+
+try { 
+	$conn = dbConnect();
+    ensureTables($conn);
+} catch (Exception $exception) {
+    die('Database fout: ' . htmlspecialchars($exception->getMessage(), ENT_QUOTES, 'UTF-8'));
+}
 
 ?> 
 

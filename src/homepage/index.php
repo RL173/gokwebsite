@@ -21,22 +21,22 @@ try {
 	<link rel="stylesheet" href="Homepage.css">
 	<script>
 		function openroulette(){
-		window.open("./roulette");
+		window.open("../roulette/");
 		}
 		function openblackjack(){
-		window.open("./black_jack");
+		window.open("../black_jack/");
 		}
 		function openslotmachine(){
-		window.open("./slot_machine");
+		window.open("../slot_machine/");
 		}
 		function opendice(){
-		window.open("./dise");
+		window.open("../dice/");
 		}
 		function opencoincrash(){
-		window.open("./coin_crash");
+		window.open("../coin_crash/index.html");
 		}
 		function openmine(){
-		window.open("./mine");
+		window.open("../mine/");
 		}
     function wisselMenu() {
       document.getElementById("zijmenu").classList.toggle("geopend");
@@ -49,7 +49,8 @@ try {
 
   <header id="bovenbalk">
     <button id="menu-open-knop" onclick="wisselMenu()">&#9776; Menu</button>
-	<p id="coinaantal"></p><img src="../images/dolarteken.jpg width">
+	<p>200 </p>
+	<img src="../images/homepage/dolarteken.png" id="dolarteken"> 
   </header>
 
   <div id="achtergrond-overlay" onclick="wisselMenu()"></div>
@@ -67,23 +68,27 @@ try {
 
     <ul id="menu-navigatie">
       <li><a href="#profiel" class="menu-link">Mijn Profiel</a></li>
+      <li><a href="#bestellingen" class="menu-link">Bestellingen &amp; Facturen</a></li>
+      <li><a href="#instellingen" class="menu-link">Accountinstellingen</a></li>
+      <li><a href="#hulp" class="menu-link">Klantenservice</a></li>
     </ul>
 
     <a href="#uitloggen" id="uitlog-knop">Uitloggen</a>
   </nav>
-
-	<table class="text">
-		<tr class="tabelrij">
-			<td class="tabelvak"><button onclick="openroulette()">Roulette</button></td>
-			<td class="tabelvak"><button onclick="openblackjack()">Blackjack</button></td>
-			<td class="tabelvak"><button onclick="openslotmachine()">Slotmachine</button></td>
-		</tr>
-		<tr class="tabelrij">
-			<td class="tabelvak"><button onclick="opendice()">Dice</button></td>
-			<td class="tabelvak"><button onclick="opencoincrash()">CoinCrash</button></td>
-			<td class="tabelvak"><button onclick="openmine()">Mine</button></td>
-		</tr>
-	</table>
+	<div id="divbuttons">	
+		<table class="text">
+			<tr class="tabelrij">
+				<td class="tabelvak"><button onclick="openroulette()"><img src="../images/homepage/roulette.jpg" id="rouletteimage"><br>Roulette</button></td>
+				<td class="tabelvak"><button onclick="openblackjack()"><img src="../images/homepage/blackjack.jpg" id="blackjackimage"><br>Blackjack</button></td>
+				<td class="tabelvak"><button onclick="openslotmachine()"><img src="../images/homepage/slotmachine.webp" id="slotmachineimage"><br>Slotmachine</button></td>
+			</tr>
+			<tr class="tabelrij">
+				<td class="tabelvak"><button onclick="opendice()"><img src="../images/homepage/dice.jpg" id="diceimage"><br>Dice</button></td>
+				<td class="tabelvak"><button onclick="opencoincrash()"><img src="../images/homepage/coincrash.jpg" id="crashimage"><br>CoinCrash</button></td>
+				<td class="tabelvak"><button onclick="openmine()"><img src="../images/homepage/mines.jpg" id="mineimage"><br>Mine</button></td>
+			</tr>
+		</table>
+</div>	
 </body>
 
 </html>

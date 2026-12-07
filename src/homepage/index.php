@@ -9,22 +9,22 @@
 	<link rel="stylesheet" href="Homepage.css">
 	<script>
 		function openroulette(){
-		window.open("./roulette/index.html");
+		window.open("./roulette");
 		}
 		function openblackjack(){
-		window.open("./black_jack/index.html");
+		window.open("./black_jack");
 		}
 		function openslotmachine(){
-		window.open("./slot_machine/index.html");
+		window.open("./slot_machine");
 		}
 		function opendice(){
-		window.open("./dise/index.html");
+		window.open("./dise");
 		}
 		function opencoincrash(){
-		window.open("./coin_crash/index.html");
+		window.open("./coin_crash");
 		}
 		function openmine(){
-		window.open("./mine/index.html");
+		window.open("./mine");
 		}
     function wisselMenu() {
       document.getElementById("zijmenu").classList.toggle("geopend");

@@ -21,22 +21,22 @@ try {
 	<link rel="stylesheet" href="Homepage.css">
 	<script>
 		function openroulette(){
-		window.open("../roulette/");
+		window.open("../roulette/index.php");
 		}
 		function openblackjack(){
-		window.open("../black_jack/");
+		window.open("../black_jack/index.php");
 		}
 		function openslotmachine(){
-		window.open("../slot_machine/");
+		window.open("../slot_machine/index.php");
 		}
 		function opendice(){
-		window.open("../dice/");
+		window.open("../dice/index.php");
 		}
 		function opencoincrash(){
 		window.open("../coin_crash/index.html");
 		}
 		function openmine(){
-		window.open("../mine/");
+		window.open("../mine/index.html");
 		}
     function wisselMenu() {
       document.getElementById("zijmenu").classList.toggle("geopend");

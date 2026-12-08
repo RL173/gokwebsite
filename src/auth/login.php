@@ -1,6 +1,11 @@
 <?php
 require dirname(__DIR__, 2) . '\php\auth.php';
 
+if (!empty($_SESSION['user_id'])) {
+    header('Location: ../../homepage/index.php');
+    exit;
+}
+
 ?>
 
 <!DOCTYPE html>

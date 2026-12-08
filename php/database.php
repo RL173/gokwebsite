@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 function dbConnect() {
     $conn = mysqli_connect('localhost', 'root', '');
 
@@ -64,14 +66,14 @@ function ensureTables($conn) {
 
 function getUserById($conn, $userId)
 {
-    // $safeUserId = (int) $userId;
-    // $sql = "SELECT * FROM users WHERE id = $safeUserId LIMIT 1";
-    // $result = mysqli_query($conn, $sql);
+    $safeUserId = (int) $userId;
+    $sql = "SELECT * FROM users WHERE id = $safeUserId LIMIT 1";
+    $result = mysqli_query($conn, $sql);
 
-    // if (!$result || mysqli_num_rows($result) === 0) {
-    //     return null;
-    // }
+    if (!$result || mysqli_num_rows($result) === 0) {
+        return null;
+    }
 
-    // return mysqli_fetch_assoc($result);
+    return mysqli_fetch_assoc($result);
 }
 

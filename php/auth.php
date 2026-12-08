@@ -1,11 +1,7 @@
 <?php
 require dirname(__DIR__) . '\php\database.php';
 
-
-if (!empty($_SESSION['user_id'])) {
-    header('Location: index.php');
-    exit;
-}
+$conn = dbConnect();
 
 $error = '';
 $success = '';
@@ -42,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $userId = mysqli_insert_id($conn);
                             $_SESSION['user_id'] = (int) $userId;
                             $_SESSION['username'] = $username;
-                            $_SESSION['saldo'] = 100.00;
-                            header('Location: index.php');
+                            $_SESSION['saldo'] = 0.00;
+                            header('Location: ../../homepage/index.php');
                             exit;
                         } else {
                             $error = 'Registratie mislukt. Probeer het opnieuw.';
@@ -61,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $_SESSION['user_id'] = (int) $user['id'];
                         $_SESSION['username'] = $user['username'];
                         $_SESSION['saldo'] = (float) $user['saldo'];
-                        header('Location: index.php');
+                        header('Location: ../../homepage/index.php');
                         exit;
                     }
                 }

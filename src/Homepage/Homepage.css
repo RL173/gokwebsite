@@ -1,3 +1,8 @@
+#divbutton{
+display: flex;
+justify-content: center;
+align-items: center;
+}
 .text{
 font-family: arial;
 }
@@ -5,11 +10,48 @@ font-family: arial;
 padding: 40px;
 }
 button{
-border:none;
+border-color:black;
 background-color: transparent;
+padding: 5px;
+border-radius: 20px;
+}
+#rouletteimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+
+}
+#blackjackimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+}
+#slotmachineimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+}
+#diceimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+}
+#crashimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+}
+#mineimage{
+width: 180px;
+height: 180px;
+border-radius: 10px;
+}
+#dolarteken{
+width: 20px;
+height: 20px;
 }
 .tabelrij{
-padding: 40px;
+padding: 80px;
 }
   body {
     font-family: Arial, sans-serif;
@@ -147,6 +189,7 @@ padding: 40px;
   #hoofd-inhoud {
     padding: 20px;
   }
+
   #budget {
-    align-items: right;
+    text-align: right;
   }

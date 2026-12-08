@@ -1,16 +1,37 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html>
 
 <head>
-	<title>Homepage</title>
-	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-	<meta name="generator" content="Geany 2.1" />
+    <title>Page Title</title>
+	<script src="game.js"></script>
+	<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-	<p>Welkom bij de beste gokwebsite</p>
+    <div class="layout">
+        <h2>Dealer Hand</h2>
+        <div class="wrapper">
+            <div class="cards" id="dealer">
+            </div>
+        </div>
+        <h2>Player Hand</h2>
+        <div class="wrapper">
+            <div class="cards" id="player">
+            </div>
+        </div>
+        <div class="wrapper">
+            <div class="container" id="button-container">
+                <button id="hit-button">Hit</button>
+                <button id="pass-button">Pass</button>
+            </div>
+        </div>
+        <div class="background" id="notice">
+        <div class="notice">
+            <p></p>
+            <button id="next-hand-button">Deal Next Hand</button>
+        </div>
+        </div>
+    </div>
 </body>
 
 </html>
-

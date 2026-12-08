@@ -33,10 +33,10 @@ try {
 		window.open("../dice/index.php");
 		}
 		function opencoincrash(){
-		window.open("../coin_crash/index.php");
+		window.open("../coin_crash/index.html");
 		}
 		function openmine(){
-		window.open("../mine/index.php");
+		window.open("../mine/index.html");
 		}
     function wisselMenu() {
       document.getElementById("zijmenu").classList.toggle("geopend");

@@ -1,16 +1,38 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minespel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Mine Game, Win 10x</h1>
+    
+    <!-- Spelbesturing & Punten -->
+    <div class="controls">
+      <div>
+        <span>Punten: <strong id="scoreDisplay">100</strong></span> |
+        <span>Inzet: <input type="number" id="betInput" value="10" min="1" step="1" inputmode="numeric" aria-label="Inzet"></span>
+      </div>
+      <div class="bomb-controls">
+        <label for="bombInput">Bommen (1-24): </label>
+        <input type="number" id="bombInput" value="3" min="1" max="24" step="1" inputmode="numeric" aria-label="Aantal bommen">
+        <button id="startButton">Start Spel</button>
+      </div>
+      <div class="cash-out-controls">
+        <button id="cashOutButton" disabled>Cash Out (Pak Winst)</button>
+      </div>
+      <div class="multiplier">
+        Huidige multiplier: <span id="multiplierDisplay">1.00x</span><br>
+        Volgende veilige klik: <span id="nextMultiplierDisplay">—</span>
+      </div>
+    </div>
 
-<head>
-	<title>Homepage</title>
-	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-	<meta name="generator" content="Geany 2.1" />
-</head>
+    <!-- Container voor de knoppen -->
+    <div class="button-container"></div>
 
-<body>
-	<p>Welkom bij de beste gokwebsite</p>
-</body>
-
+    <script src="script.js"></script>
+  </body>
 </html>
 

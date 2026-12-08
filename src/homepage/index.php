@@ -1,5 +1,4 @@
 <?php
-session_start();
 require dirname(__DIR__, 2) . '\php\database.php';
 
 try { 

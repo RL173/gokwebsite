@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 
 <head>
-    <title>Page Title</title>
-	<script src="game.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+	<script src="game.js" defer></script>
 	<link rel="stylesheet" href="style.css">
 </head>
 

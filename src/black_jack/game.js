@@ -10,11 +10,12 @@ const HIT_BUTTON = document.getElementById("hit-button");
 const PASS_BUTTON = document.getElementById("pass-button");
 const BUTTON_CONTAINER = document.getElementById("button-container");
 const NOTICE = document.getElementById("notice");
-const NEX_HAND_BUTTON = document.getElementById("next-hand-button");
+const NEXT_HAND_BUTTON = document.getElementById("next-hand-button");
 
 let allDecks = [];
 let dealerHand = [];
 let playerHand = [];
+let roundActive = true;
 
 //PART 1
 
@@ -69,80 +70,118 @@ const calcValue = (hand) => {
     let value = 0;
     let hasAce = 0;
     hand.forEach((card) => {
-        if (card.length === 2) {
-            if (card[0] === 'A') {
-                hasAce += 1
-            } else {
-                (card[0] === 'K' || card[0] === 'Q' || card[0] === 'J') ? value += 10 : value += Number(card[0])
-            }
+        const cardValue = card.slice(0, -1);
+        if (cardValue === 'A') {
+            hasAce += 1;
+        } else if (cardValue === 'K' || cardValue === 'Q' || cardValue === 'J') {
+            value += 10;
         } else {
-            value += 10
+            value += Number(cardValue);
         }
-    })
-    if (hasAce > 0) {
-        value + 11 > 21 ? value += 1 : value += 11;
-        value += (hasAce-1)*1;
+    });
+
+    value += hasAce;
+    for (let i = 0; i < hasAce && value + 10 <= 21; i++) {
+        value += 10;
     }
+
     return value;
 }
 
+const showNotice = (message) => {
+    NOTICE.querySelector('p').textContent = message;
+    NOTICE.style.display = 'flex';
+}
+
+const endRound = (message) => {
+    roundActive = false;
+    HIT_BUTTON.disabled = true;
+    PASS_BUTTON.disabled = true;
+    showNotice(message);
+}
+
+const appendCard = (container, card, hidden = false) => {
+    const newCard = CARD_MODEL.cloneNode(true);
+    if (hidden) {
+        newCard.classList.add('back');
+    } else {
+        newCard.innerHTML = card;
+        if (card.slice(-1) === '♦' || card.slice(-1) === '♥') {
+            newCard.setAttribute('data-red', true);
+        }
+    }
+    container.append(newCard);
+}
+
 const hitPlayer = () => {
+    if (!roundActive) return;
+
     const newCard = selectRandomCard();
     playerHand.push(newCard);
-    const newCardNode = CARD_MODEL.cloneNode(true);
-    newCardNode.innerHTML = newCard;
-    PLAYER.append(newCardNode)
+    appendCard(PLAYER, newCard);
     const handValue = calcValue(playerHand);
     if (handValue > 21) {
-        console.log("bust")
-        alert("bust");
+        endRound(`Bust! Je hebt ${handValue}. De dealer wint.`);
+    } else if (handValue === 21) {
+        hitDealer();
     }
 }
 
-const decideWinner = async () => {
-    let dealerValue = await calcValue(dealerHand);
-    let playerValue = await calcValue(playerHand);
+const decideWinner = () => {
+    const dealerValue = calcValue(dealerHand);
+    const playerValue = calcValue(playerHand);
+    let message;
 
-    alert(`Dealer has ${dealerValue}, you have ${playerValue}`)
-    dealerValue > playerValue ? alert("dealer wins!") : alert("player wins!")
+    if (dealerValue > 21) {
+        message = `Dealer bust! Dealer: ${dealerValue}, jij: ${playerValue}. Jij wint!`;
+    } else if (dealerValue === playerValue) {
+        message = `Gelijkspel! Beiden hebben ${playerValue}.`;
+    } else if (dealerValue > playerValue) {
+        message = `Dealer wint: dealer ${dealerValue}, jij ${playerValue}.`;
+    } else {
+        message = `Jij wint: jij ${playerValue}, dealer ${dealerValue}.`;
+    }
+
+    endRound(message);
 }
 
-const hitDealer = async () => {
-    //flip green card
+const hitDealer = () => {
+    if (!roundActive) return;
+
     const hiddenCard = DEALER.children[0];
     hiddenCard.classList.remove("back");
     hiddenCard.innerHTML = dealerHand[0];
-    //clac hand value
-    let handValue = await calcValue(dealerHand);
-    if (handValue < 16) {
-        let newCard = selectRandomCard();
-        dealerHand.push(newCard);
-        const newCardNode = CARD_MODEL.cloneNode(true);
-        newCardNode.innerHTML = newCard;
-        DEALER.append(newCardNode)
-        handValue = await calcValue(dealerHand);
+    if (dealerHand[0].slice(-1) === '♦' || dealerHand[0].slice(-1) === '♥') {
+        hiddenCard.setAttribute('data-red', true);
     }
 
-    if (handValue < 16) {
-        hitDealer();
+    let handValue = calcValue(dealerHand);
+    while (handValue < 17) {
+        const newCard = selectRandomCard();
+        dealerHand.push(newCard);
+        appendCard(DEALER, newCard);
+        handValue = calcValue(dealerHand);
     }
-    else if (handValue === 21) {
-        alert("dealer has 21!")
-    }
-    else if (handValue > 21) {
-        alert("dealer bust")
-    }
-    else {
-        decideWinner();
-    }
+
+    decideWinner();
 }
 
-
-
 HIT_BUTTON.addEventListener('click', hitPlayer);
-PASS_BUTTON.addEventListener('click', hitDealer)
+PASS_BUTTON.addEventListener('click', hitDealer);
 
-
+NEXT_HAND_BUTTON.addEventListener('click', () => {
+    allDecks = [];
+    dealerHand = [];
+    playerHand = [];
+    DEALER.replaceChildren();
+    PLAYER.replaceChildren();
+    NOTICE.style.display = 'none';
+    roundActive = true;
+    HIT_BUTTON.disabled = false;
+    PASS_BUTTON.disabled = false;
+    shuffleDecks(5);
+    dealHands();
+});
 
 shuffleDecks(5);
 dealHands()
